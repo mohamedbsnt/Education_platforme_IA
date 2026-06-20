@@ -15,7 +15,9 @@ class PageController extends Controller
      */
     public function showHelpCenter(): View
     {
-        return view('pages.help-center');
+        $faqItems = $this->getFaqData();
+
+        return view('pages.help-center', compact('faqItems'));
     }
 
     /**
@@ -42,6 +44,45 @@ class PageController extends Controller
         }
 
         return view('pages.blog-post', compact('post'));
+    }
+
+    /**
+     * Simule les données de la FAQ.
+     */
+    private function getFaqData(): array
+    {
+        return [
+            'Commandes & Livraisons' => [
+                [
+                    'question' => 'Quels sont les délais de livraison ?',
+                    'answer' => 'Les délais varient de 3 à 5 jours ouvrés selon votre localisation.'
+                ],
+                [
+                    'question' => 'Comment suivre ma commande ?',
+                    'answer' => 'Vous recevrez un email avec un lien de suivi dès que votre commande sera expédiée.'
+                ]
+            ],
+            'Produits numériques & Ressources' => [
+                [
+                    'question' => 'Comment accéder à mes produits numériques achetés ?',
+                    'answer' => 'Après l\'achat, vous recevrez un accès immédiat via votre espace client ou par email.'
+                ],
+                [
+                    'question' => 'Les ressources sont-elles utilisables à vie ?',
+                    'answer' => 'Oui, une fois achetées, les ressources numériques sont à vous sans limite de temps.'
+                ]
+            ],
+            'Compte & Support' => [
+                [
+                    'question' => 'Comment réinitialiser mon mot de passe ?',
+                    'answer' => 'Rendez-vous sur la page de connexion, cliquez sur "Mot de passe oublié" et suivez les instructions.'
+                ],
+                [
+                    'question' => 'Comment contacter le support client ?',
+                    'answer' => 'Vous pouvez nous contacter par email à support@furniro.com ou via le chat en direct.'
+                ]
+            ]
+        ];
     }
 
     /**

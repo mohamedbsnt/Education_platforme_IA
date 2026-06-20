@@ -1,11 +1,19 @@
-<nav class="sticky top-0 z-50 h-16 bg-white border-b border-gray-100 shadow-sm">
+<style>
+    .nav-transition { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .nav-scrolled { background: rgba(255, 255, 255, 0.85) !important; backdrop-filter: blur(12px) !important; height: 3.5rem !important; border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03) !important; }
+</style>
+
+<nav x-data="{ isScrolled: false }" 
+     @scroll.window="isScrolled = (window.pageYOffset > 10)"
+     :class="isScrolled ? 'nav-scrolled' : ''"
+     class="sticky top-0 z-50 h-20 bg-white border-b border-gray-100 shadow-sm nav-transition">
     <div class="container h-full px-6 mx-auto">
         <div class="flex items-center justify-between h-full">
 
             <!-- Logo -->
             <div class="flex items-center flex-shrink-0 h-full">
                 <a href="{{ url('/') }}" class="flex items-center">
-                    <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-auto h-8">
+                    <span class="text-2xl font-black text-slate-800 tracking-tighter">FAD<span class="text-blue-600">Academy</span></span>
                 </a>
             </div>
 
@@ -13,23 +21,11 @@
             <div class="items-center hidden h-full space-x-8 lg:flex">
                 
 
-                <!-- Pourquoi nous -->
-                <div class="relative flex items-center h-full">
-                    <button onclick="toggleDropdown('why')"
-                            id="btn-why"
-                            class="flex items-center h-full px-2 space-x-1 font-medium text-gray-700 transition-colors duration-200 nav-btn hover:text-brand-orange hover:border-brand-orange focus:outline-none">
-                        <span>Pourquoi nous ?</span>
-                        <svg class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </button>
-                </div>
-
                 <!-- Boutique (NOUVEAU) -->
                 <div class="relative flex items-center h-full">
                     <button onclick="toggleDropdown('store')"
                             id="btn-store"
-                            class="flex items-center h-full px-2 space-x-1 font-medium text-gray-700 transition-colors duration-200 nav-btn hover:text-brand-orange hover:border-brand-orange focus:outline-none">
+                            class="flex items-center h-full px-2 space-x-1 font-medium text-gray-700 transition-colors duration-200 nav-btn hover:text-secondary hover:border-secondary focus:outline-none">
                         <span>Store</span>
                         <svg class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -37,24 +33,24 @@
                     </button>
                 </div>
 
-                <!-- Intégrations -->
+                <!-- Learning Courses -->
                 <div class="relative flex items-center h-full">
-                    <button onclick="toggleDropdown('integrations')"
-                            id="btn-integrations"
-                            class="flex items-center h-full px-2 space-x-1 font-medium text-gray-700 transition-colors duration-200 nav-btn hover:text-brand-orange hover:border-brand-orange focus:outline-none">
-                        <span>Intégrations</span>
-                        <svg class="w-4 h-4 transition-transform duration-200"fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M19 9l-7 7-7-7"/>
+                    <button onclick="toggleDropdown('courses')"
+                            id="btn-courses"
+                            class="flex items-center h-full px-2 space-x-1 font-medium text-gray-700 transition-colors duration-200 nav-btn hover:text-secondary hover:border-secondary focus:outline-none">
+                        <span>Learning Courses</span>
+                        <svg class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
                 </div>
 
-                <!-- Fournisseurs -->
+                <!-- Degrees -->
                 <div class="relative flex items-center h-full">
-                    <button onclick="toggleDropdown('suppliers')"
-                            id="btn-suppliers"
-                            class="flex items-center h-full px-2 space-x-1 font-medium text-gray-700 transition-colors duration-200 nav-btn hover:text-brand-orange hover:border-brand-orange focus:outline-none">
-                        <span>Fournisseurs</span>
+                    <button onclick="toggleDropdown('degrees')"
+                            id="btn-degrees"
+                            class="flex items-center h-full px-2 space-x-1 font-medium text-gray-700 transition-colors duration-200 nav-btn hover:text-secondary hover:border-secondary focus:outline-none">
+                        <span>Degrees</span>
                         <svg class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
@@ -65,31 +61,32 @@
                 <div class="relative flex items-center h-full">
                     <button onclick="toggleDropdown('resources')"
                             id="btn-resources"
-                            class="flex items-center h-full px-2 space-x-1 font-medium text-gray-700 transition-colors duration-200 nav-btn hover:text-brand-orange hover:border-brand-orange focus:outline-none">
+                            class="flex items-center h-full px-2 space-x-1 font-medium text-gray-700 transition-colors duration-200 nav-btn hover:text-secondary hover:border-secondary focus:outline-none">
                         <span>Ressources</span>
                         <svg class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
                 </div>
 
                 <!-- Tarifs -->
                 <a href="#pricing-section"
-                   class="flex items-center h-full px-2 font-medium text-gray-700 transition-colors duration-200 hover:text-brand-orange hover:border-brand-orange">
+                   class="flex items-center h-full px-2 font-medium text-gray-700 transition-colors duration-200 hover:text-secondary hover:border-secondary">
                     Tarifs
                 </a>
             </div>
 
             <!-- Actions utilisateur -->
             <div class="items-center hidden space-x-4 lg:flex">
-                <a href="{{ route('login') }}" class="font-medium text-gray-700 transition-colors hover:text-gray-900">
-                    Se connecter
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-2 group px-4 py-2 rounded-xl hover:bg-slate-50 transition-all font-medium text-slate-700">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    </div>
+                    <span>Mon Espace</span>
                 </a>
-                <a href="{{ route('register') }}" class="btn-primary">
-                    Commencer
-                    <svg class="inline w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                    </svg>
+                <a href="{{ route('dashboard') }}" class="btn-primary flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    Dashboard
                 </a>
             </div>
 
@@ -109,13 +106,12 @@
         <!-- Menu Mobile -->
         <div id="mobile-menu" class="absolute left-0 right-0 z-40 hidden bg-white border-t border-gray-100 shadow-lg top-16 lg:hidden">
             <div class="flex flex-col p-4 space-y-4">
-                <button onclick="toggleDropdown('why')" class="block w-full font-medium text-left text-gray-700 hover:text-brand-orange">Pourquoi nous ?</button>
-                <a href="{{ url('/products') }}" class="block font-medium text-gray-700 hover:text-brand-orange">Store</a>
-                <button onclick="toggleDropdown('integrations')" class="block w-full font-medium text-left text-gray-700 hover:text-gray-900">
-                    Intégrations</button>
-                <button onclick="toggleDropdown('suppliers')" class="block w-full font-medium text-left text-gray-700 hover:text-brand-orange">Fournisseurs</button>
-                <button onclick="toggleDropdown('resources')" class="block w-full font-medium text-left text-gray-700 hover:text-brand-orange">Ressources</button>
-                <a href="#pricing-section" class="block font-medium text-gray-700 hover:text-brand-orange">Tarifs</a>
+                <a href="{{ url('/products') }}" class="block font-medium text-gray-700 hover:text-secondary">Store</a>
+                <button onclick="toggleDropdown('courses')" class="block w-full font-medium text-left text-gray-700 hover:text-secondary">
+                    Learning Courses</button>
+                <button onclick="toggleDropdown('degrees')" class="block w-full font-medium text-left text-gray-700 hover:text-secondary">Degrees</button>
+                <button onclick="toggleDropdown('resources')" class="block w-full font-medium text-left text-gray-700 hover:text-secondary">Ressources</button>
+                <a href="#pricing-section" class="block font-medium text-gray-700 hover:text-secondary">Tarifs</a>
                 <hr class="border-gray-200">
                 <a href="{{ route('login') }}" class="block font-medium text-gray-700 hover:text-gray-900">Se connecter</a>
                 <a href="{{ route('register') }}" class="inline-block w-full text-center btn-primary">Commencer</a>

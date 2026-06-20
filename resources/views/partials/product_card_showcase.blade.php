@@ -6,7 +6,7 @@
             <div class="absolute px-3 py-1 text-sm font-bold text-white bg-green-500 rounded-full shadow-md top-4 right-4">New</div>
         @endif
         @if($product->discount ?? false)
-            <div class="absolute px-3 py-1 text-sm font-bold text-white bg-red-500 rounded-full shadow-md top-4 left-4">{{ $product->discount }}</div>
+            <div class="absolute px-3 py-1 text-sm font-bold text-white bg-secondary rounded-full shadow-md top-4 left-4">{{ $product->discount }}</div>
         @endif
 
         <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center backdrop-blur-[3px] p-4">

@@ -38,22 +38,31 @@ module.exports = {
 
       /* ===== Palette de Couleurs Unifiée ===== */
       colors: {
-        // Palette du design "Furniture" (principale)
-        'brand-primary': '#B88E2F',       // Doré/Orange
-        'brand-primary-light': '#FFF3E3', // Fond clair
+        // Nouvelle palette FAD Academy (Bleu Ciel et Dégradés)
+        'brand-primary': '#0284c7',       // Sky 600 (Bleu)
+        'brand-primary-light': '#e0f2fe', // Sky 100 (Bleu très clair)
         'brand-gray-1': '#3A3A3A',         // Texte foncé
         'brand-gray-2': '#666666',         // Texte secondaire
         'brand-gray-3': '#B0B0B0',         // Prix barré
-        'brand-green': '#2EC1AC',         // Badge "New"
-        'brand-red': '#E97171',           // Badge Réduction
+        'brand-green': '#0ea5e9',         // Sky 500 (Remplacement du vert en bleu)
+        'brand-red': '#87ceeb',           // SkyBlue (Remplacement du rouge en bleu ciel)
 
-        // Ancienne palette (gardée pour la compatibilité)
-        'brand-orange': '#f97316',        // L'orange vif original
-        'brand-pink': '#ec4899',
+        // Ancienne palette (gardée pour la compatibilité, mais remappée sur du bleu/cyan)
+        'brand-orange': '#87ceeb',        // SkyBlue (Remappée vers bleu ciel au lieu d'orange)
+        'brand-pink': '#0284c7',          // Sky 600
 
         // Couleurs spécifiques à TPT
-        'tpt-green': '#00a99d',
-        'tpt-green-hover': '#008c82',
+        'tpt-green': '#0284c7',
+        'tpt-green-hover': '#0369a1',
+
+        // Nouvelles couleurs pour le Header V2 / UI
+        'primary': '#0284c7',             // Bleu (Sky 600)
+        'primary-hover': '#0369a1',       // Bleu foncé
+        'primary-light': '#e0f2fe',       // Bleu très clair
+        'secondary': '#87ceeb',           // Bleu ciel profond (SkyBlue #87ceeb) - Remplaçant de rouge/orange
+        'surface': '#ffffff',             // Blanc
+        'surface-alt': '#f8fafc',         // Gris très clair
+        'textMain': '#1e293b',            // Gris foncé
       },
 
       /* ===== Ombres personnalisées ===== */

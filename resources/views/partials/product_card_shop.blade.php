@@ -26,7 +26,7 @@
                     <span class="text-sm font-semibold">New</span>
                 </div>
             @elseif(isset($product['discount']) && $product['discount'])
-                <div class="flex items-center justify-center w-12 h-12 font-semibold text-white bg-red-400 rounded-full">
+                <div class="flex items-center justify-center w-12 h-12 font-semibold text-white bg-secondary rounded-full">
                     {{ $product['discount'] }}
                 </div>
             @endif

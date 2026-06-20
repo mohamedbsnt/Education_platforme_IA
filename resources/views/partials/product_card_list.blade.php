@@ -24,7 +24,7 @@
         
         {{-- Titre du produit (limité à 2 lignes) --}}
         <h3 class="flex-grow h-12 text-base font-bold text-gray-900">
-            <a href="{{ $product['product_url'] }}" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-brand-orange">
+            <a href="{{ $product['product_url'] }}" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-secondary">
                 {{-- \Illuminate\Support\Str::limit est parfait pour couper proprement un texte long --}}
                 {{ \Illuminate\Support\Str::limit($product['title'], 55) }}
             </a>
@@ -48,7 +48,7 @@
             <a href="{{ $product['product_url'] }}" 
                target="_blank" 
                rel="noopener noreferrer" 
-               class="p-2.5 text-white transition-all duration-300 bg-brand-orange rounded-full group-hover:bg-orange-500 group-hover:scale-110"
+               class="p-2.5 text-white transition-all duration-300 bg-secondary rounded-full group-hover:bg-sky-500 group-hover:scale-110"
                aria-label="Voir le produit sur TPT">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m5-7H3"></path>

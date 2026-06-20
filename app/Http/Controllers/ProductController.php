@@ -126,13 +126,33 @@ class ProductController extends Controller
             [
                 'id'          => 3,
                 'slug' => 'groovy-capybara-valentines-day',
-                'title' => 'Groovy Capybara Valentines Day',
-                'category'    => 'St Valentin',
-                'price'       => '3.50 €',
+                'title' => 'Token Boards - Visual for Positive Behavior (Reward Chart) "I Am Working For"',
+                'category'    => 'Special Education',
+                'price'       => '$6.95',
                 'old_price'   => false,
                 'discount'    => false,
                 'is_new'      => true,
                 'image_url'   => 'https://ecdn.teacherspayteachers.com/cdn-cgi/image/format=avif,quality=70,width=525,height=525,onerror=redirect/thumbitem/Groovy-Capybara-Valentine-s-Day-Cute-Animal-Valentine-for-Classroom-Crafts-15377933-1769403427/750f-15377933-1.jpg',
+                'thumbnails'  => [
+                    'https://ecdn.teacherspayteachers.com/cdn-cgi/image/format=avif,quality=70,width=525,height=525,onerror=redirect/thumbitem/Groovy-Capybara-Valentine-s-Day-Cute-Animal-Valentine-for-Classroom-Crafts-15377933-1769403427/750f-15377933-1.jpg',
+                    'https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=2071',
+                    'https://images.unsplash.com/photo-1509191432712-384833102bad?q=80&w=2069',
+                    'https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?q=80&w=2070',
+                    'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=800',
+                    'https://images.unsplash.com/photo-1502920917128-1aa500764b8a?q=80&w=800'
+                ],
+                'highlights' => [
+                    'Digital downloads' => 'PDF',
+                    'Grades' => 'PreK - 9th',
+                    'Tags' => 'Graphic Organizers, Homeschool, Life Skills, Special Education, Speech Therapy, Task Cards, Teacher Manuals',
+                    'Pages' => '80+'
+                ],
+                'description' => '<p>Behavior management and motivation are made easy in your special education classroom with this behavior chart and token board system. Address challenging behaviors and promote PBIS with fun and customizable class rewards that ask "What are you working for?" Perfect for K-12 special education teachers!</p>',
+                'author' => 'NoodleNook',
+                'followers' => '11k Followers',
+                'views' => '10+ views in the last 24 hours',
+                'rating_score' => '4.9',
+                'rating_count' => '1.2k',
                 'product_url' => 'https://www.teacherspayteachers.com/Product/Groovy-Capybara-Valentines-Day-Cute-Animal-Valentine-for-Classroom-Crafts-15377933',
             ],
             [
@@ -225,13 +245,126 @@ class ProductController extends Controller
 
         ];
 
+        // Ajout automatique des sub-images (thumbnails), descriptions et métadonnées pour CHAQUE produit
+        $teacherProducts = array_map(function($p) {
+            if (!isset($p['thumbnails'])) {
+                $p['thumbnails'] = [
+                    $p['image_url'], // sub-image 1 (image principale)
+                    'https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=2071',
+                    'https://images.unsplash.com/photo-1509191432712-384833102bad?q=80&w=2069',
+                    'https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?q=80&w=2070',
+                    'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=800',
+                    'https://images.unsplash.com/photo-1502920917128-1aa500764b8a?q=80&w=800'
+                ];
+            }
+            if (!isset($p['highlights'])) {
+                $p['highlights'] = [
+                    'Digital downloads' => 'PDF',
+                    'Grades' => 'PreK - 9th',
+                    'Tags' => 'Education, Learning, Interactive',
+                    'Pages' => '20+'
+                ];
+            }
+            if (!isset($p['description'])) {
+                $p['description'] = '<p>This is a premium educational resource designed to elevate classroom engagement. Perfect for teachers looking for ready-to-use, high-quality materials. It provides an excellent interactive experience for students to grasp core concepts efficiently.</p>';
+            }
+            if (!isset($p['author'])) $p['author'] = 'FAD Academy Creator';
+            if (!isset($p['followers'])) $p['followers'] = rand(1, 50) . 'k Followers';
+            if (!isset($p['views'])) $p['views'] = rand(10, 500) . '+ views recently';
+            if (!isset($p['rating_score'])) $p['rating_score'] = '4.' . rand(5, 9);
+            if (!isset($p['rating_count'])) $p['rating_count'] = rand(10, 999);
+            
+            return $p;
+        }, $teacherProducts);
+
         $fullProductList = [];
         while (count($fullProductList) < 20) {
             $fullProductList = array_merge($fullProductList, $teacherProducts);
         }
         $fullProductList = array_slice($fullProductList, 0, 20);
+        
+        // --- DONNÉES SPÉCIFIQUES POUR LA COURSE LANDING PAGE (CLP) ---
+        $optimizationCourse = [
+            'id'    => 101,
+            'slug'  => 'introduction-programmation-lineaire-simplex',
+            'type'  => 'course',
+            'institution_logo' => 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Ecole_Polytechnique_Logo.svg',
+            'institution_name' => 'École Polytechnique',
+            'badge' => 'Top Vente',
+            'title' => 'Introduction à la Programmation Linéaire (Méthode Simplex)',
+            'headline' => 'Découvrez comment maximiser vos profits et minimiser vos coûts grâce aux algorithmes d\'optimisation mathématique.',
+            'enrolled_count' => '5 240',
+            'author' => 'Pr. Ahmed B.',
+            'author_avatar' => 'https://randomuser.me/api/portraits/men/32.jpg',
+            'author_bio' => 'Ahmed est professeur agrégé en Recherche Opérationnelle à l\'École Polytechnique. Il a formé plus de 5 000 étudiants sur FAD Academy.',
+            'author_stats' => ['courses' => '12', 'students' => '5 240', 'rating' => '4.9'],
+            'price' => '49 €',
+            'rating_score' => '4.8',
+            'rating_count' => '120',
+            'stats' => [
+                ['label' => 'Durée', 'value' => '4 modules (8 heures)', 'icon' => 'clock'],
+                ['label' => 'Note', 'value' => '4.8 (120 avis)', 'icon' => 'star'],
+                ['label' => 'Niveau', 'value' => 'Intermédiaire', 'icon' => 'chart-bar'],
+                ['label' => 'Accessilité', 'value' => 'Français, Anglais', 'icon' => 'globe'],
+            ],
+            'learnings' => [
+                'Modéliser un problème réel sous forme d\'équations mathématiques.',
+                'Maîtriser la méthode Simplex étape par étape.',
+                'Utiliser le solveur Python (SciPy / PuLP) pour automatiser les calculs.',
+                'Interpréter les rapports de sensibilité et de dualité.',
+            ],
+            'skills' => ['Recherche Opérationnelle', 'Python', 'Algorithmes', 'Mathématiques Appliquées'],
+            'syllabus' => [
+                ['title' => 'Module 1 : Les bases de la modélisation', 'duration' => '2h', 'content' => ['Introduction', 'Contraintes', 'Fonction objectif']],
+                ['title' => 'Module 2 : Résolution Graphique', 'duration' => '1.5h', 'content' => ['Domaine admissible', 'Identification des sommets']],
+            ],
+            'faq' => [
+                ['q' => 'Combien de temps ai-je accès au cours ?', 'a' => 'Vous bénéficiez d\'un accès à vie.'],
+            ],
+        ];
 
-        return new Collection($fullProductList);
+        $sqlCourse = [
+            'id'    => 102,
+            'slug'  => 'sql-for-data-science',
+            'type'  => 'course',
+            'institution_logo' => 'https://upload.wikimedia.org/wikipedia/commons/b/be/UC_Davis_logo.svg',
+            'institution_name' => 'UC Davis - University of California',
+            'badge' => 'Specialization',
+            'title' => 'SQL for Data Science',
+            'headline' => 'Master the fundamentals of SQL to query and analyze data for data science applications.',
+            'enrolled_count' => '484,792',
+            'author' => 'Sadie St. Lawrence',
+            'author_avatar' => 'https://randomuser.me/api/portraits/women/44.jpg',
+            'author_bio' => 'Sadie is the Founder and CEO of Women in Data. She has trained hundreds of thousands of learners on Coursera.',
+            'author_stats' => ['courses' => '8', 'students' => '480k', 'rating' => '4.6'],
+            'price' => 'Gratuit (Abonnement)',
+            'rating_score' => '4.6',
+            'rating_count' => '484,792',
+            'stats' => [
+                ['label' => 'Durée', 'value' => '4 modules (14 heures)', 'icon' => 'clock'],
+                ['label' => 'Note', 'value' => '4.6 (484k avis)', 'icon' => 'star'],
+                ['label' => 'Niveau', 'value' => 'Débutant', 'icon' => 'chart-bar'],
+                ['label' => 'Accessilité', 'value' => 'Anglais (Sous-titres FR)', 'icon' => 'globe'],
+            ],
+            'learnings' => [
+                'Query datasets with SQL to address business problems.',
+                'Identify a subset of data needed from a column or set of columns.',
+                'Use SQL commands to filter, sort, and summarize data.',
+                'Manipulate strings, dates, and numeric data using functions.',
+            ],
+            'skills' => ['SQL', 'Data Science', 'Data Analysis', 'Relational Databases'],
+            'syllabus' => [
+                ['title' => 'Module 1 : Getting Started and Selecting & Retrieving Data with SQL', 'duration' => '3h', 'content' => ['Introduction', 'SELECT Statement', 'Retrieving Data']],
+                ['title' => 'Module 2 : Filtering, Sorting, and Calculating Data with SQL', 'duration' => '4h', 'content' => ['WHERE Clause', 'ORDER BY', 'Mathematical Operations']],
+                ['title' => 'Module 3 : Subqueries and Joins in SQL', 'duration' => '4h', 'content' => ['INNER JOIN', 'LEFT JOIN', 'Self-Joins']],
+                ['title' => 'Module 4 : Modifying and Analyzing Data with SQL', 'duration' => '3h', 'content' => ['UPDATING', 'DELETING', 'CASE Statements']],
+            ],
+            'faq' => [
+                ['q' => 'Is this course part of a specialization?', 'a' => 'Yes, it is the first course in the SQL for Data Science Specialization.'],
+            ]
+        ];
+
+        return new Collection(array_merge($fullProductList, [$optimizationCourse, $sqlCourse]));
     }
 
     /**
@@ -251,60 +384,76 @@ class ProductController extends Controller
         );
     }
 
-    /**
-     * BLOG (Correction de l'erreur "Lire →")
-     */
-    public function showBlog(): View
-    {
-        $posts = collect([
-            [
-                'title' => '6 Exemples Business E-Commerce',
-                'excerpt' => 'Découvrez comment lancer votre activité en ligne avec succès.',
-                'date' => '22 Fév 2026',
-                'image' => 'https://images.unsplash.com/photo-1556742044-3c52d6e88c62?q=80&w=2070'
-            ],
-            [
-                'title' => 'Les tendances éducatives 2026',
-                'excerpt' => 'Quelles ressources pour les salles de classe modernes ?',
-                'date' => '15 Fév 2026',
-                'image' => 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022'
-            ]
-        ] );
 
-        return view('pages.blog', compact('posts'));
-    }
-
-    /**
-     * CENTRE D'AIDE (Correction de l'erreur "Accéder →")
-     */
-    public function showHelpCenter(): View
-    {
-        $faqs = collect([
-            ['question' => 'Comment commander ?', 'answer' => 'Sélectionnez vos produits et passez à la caisse.'],
-            ['question' => 'Quels sont les délais ?', 'answer' => 'La livraison prend entre 3 et 7 jours ouvrés.']
-        ]);
-
-        return view('pages.help-center', compact('faqs'));
-    }
 
     /**
      * DÉTAIL PRODUIT
      */
     public function show(string $slug): View
-{
-    // Récupère le produit correspondant
-    $product = Arr::first($this->getProductData()->toArray(), fn($p) => $p['slug'] === $slug);
+    {
+        // Récupère le produit correspondant
+        $product = Arr::first($this->getProductData()->toArray(), fn($p) => $p['slug'] === $slug);
 
-    abort_if(!$product, 404, 'Produit non trouvé');
+        abort_if(!$product, 404, 'Produit non trouvé');
 
-    // Produits liés : les 4 premiers autres produits
-    $relatedProducts = $this->getProductData()
-                            ->where('slug', '!=', $slug)
-                            ->take(4);
+        // Produits liés : les 4 premiers autres produits
+        $relatedProducts = $this->getProductData()
+                                ->where('slug', '!=', $slug)
+                                ->take(4);
 
-    return view('pages.product-single', [
-        'product' => $product,               // reste un tableau
-        'relatedProducts' => $relatedProducts->toArray(), // collection → tableau
-    ]);
-}
+        // Détermine la vue à utiliser (style TPT ou style Coursera)
+        $view = (isset($product['type']) && $product['type'] === 'course') ? 'pages.course-single' : 'pages.product-single';
+
+        return view($view, [
+            'product' => $product,
+            'relatedProducts' => $relatedProducts->toArray(),
+        ]);
+    }
+
+    /**
+     * Page de destination dédiée aux Templates & Outils.
+     */
+    public function templatesTools(): View
+    {
+        $allProducts = $this->getProductData();
+        
+        // Simulation de catégories spécifiques pour les outils
+        $toolCategories = [
+            ['id' => 'planning', 'name' => 'Planning & Orga', 'icon' => 'calendar', 'count' => 12, 'color' => 'blue'],
+            ['id' => 'data', 'name' => 'Data & Excel', 'icon' => 'chart-bar', 'count' => 8, 'color' => 'emerald'],
+            ['id' => 'design', 'name' => 'Design & Canva', 'icon' => 'palette', 'count' => 15, 'color' => 'purple'],
+            ['id' => 'admin', 'name' => 'Admin & Scolaire', 'icon' => 'clipboard-list', 'count' => 10, 'color' => 'amber'],
+        ];
+
+        // Sélection de produits phares typés "Outils"
+        $featuredTools = $allProducts->filter(function($p) {
+            return !isset($p['type']) || $p['type'] !== 'course';
+        })->take(6);
+
+        return view('pages.templates-tools', compact('toolCategories', 'featuredTools'));
+    }
+
+    /**
+     * Page de paiement (Checkout) - Simulation premium.
+     */
+    public function checkout(Request $request): View
+    {
+        $productId = $request->query('id', 1);
+        $product = Arr::first($this->getProductData()->toArray(), fn($p) => $p['id'] == $productId);
+        
+        abort_if(!$product, 404, 'Produit non trouvé');
+
+        return view('pages.checkout', compact('product'));
+    }
+
+    /**
+     * Page de succès après achat.
+     */
+    public function success(Request $request): View
+    {
+        $productId = $request->query('id', 1);
+        $product = Arr::first($this->getProductData()->toArray(), fn($p) => $p['id'] == $productId);
+
+        return view('pages.checkout-success', compact('product'));
+    }
 }
